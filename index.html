@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন শেফা!🤭</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #ff6b81;
+            --bg: #fff5f6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.1); background: var(--secondary); }
+
+        /* Page 1: Gift Box */
+        .gift-img { width: 200px; cursor: pointer; animation: shake 0.5s infinite; }
+        @keyframes shake {
+            0% { transform: rotate(0); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0); }
+        }
+
+        /* Page 4: Cake */
+        .cake { font-size: 100px; }
+        .candle { position: relative; display: inline-block; }
+        .flame {
+            position: absolute;
+            top: -20px; left: 50%;
+            transform: translateX(-50%);
+            width: 15px; height: 25px;
+            background: orange;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.1s infinite;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heart-container"></div>
+    <audio id="bdaySong" src="birthday-song.mp3" loop></audio>
+
+    <div class="page active" id="page1">
+        <h2 style="color: var(--primary);">শেফা, তোমার জন্য একটা গিফট আছে! 🎁</h2>
+        <img src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" class="gift-img" onclick="nextPage(2); startConfetti(); playMusic();">
+        <p>বক্সটি খুলতে ক্লিক করো!</p>
+    </div>
+
+    <div class="page" id="page2">
+        <h1 style="color: #d81b60;">শুভ জন্মদিন শেফা! 🎂</h1>
+        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+            <p>আজকের দিনটি তোমার মতোই সুন্দর হোক। তোমার সব স্বপ্ন সত্যি হোক এই দোয়া করি।</p>
+        </div>
+        <button class="btn" onclick="nextPage(3)">আরও কিছু আছে...</button>
+    </div>
+
+    <div class="page" id="page3">
+        <h2 style="color: var(--primary);">প্রিয় ছোট্ট বন্ধু ❤️</h2>
+        <p style="font-size: 1.2rem; line-height: 1.8;">
+            অনলাইনে পরিচয় হলেও তুমি আমার কাছে অনেক কাছের ছোট বোনের মতো। 
+            তোমার সাথে কথা বলা বা এই ছোট ছোট মুহূর্তগুলো শেয়ার করতে পারাটা আনন্দের। 
+            এভাবেই হাসিখুশি থেকো সবসময়!শেফা 🩵
+        </p>
+        <button class="btn" onclick="nextPage(4)">শেষ সারপ্রাইজ!</button>
+    </div>
+
+    <div class="page" id="page4">
+        <h2>উইশ করো এবং মোমবাতি নিভিয়ে দাও! 🕯️</h2>
+        <div class="cake">
+            <div class="candle" id="candle">
+                <div class="flame" id="flame"></div>
+                🎂
+            </div>
+        </div>
+        <p id="cakeMsg">কেকটিতে ক্লিক করো!</p>
+        <button class="btn" id="finishBtn" style="display:none;" onclick="location.reload()">আবার শুরু থেকে</button>
+    </div>
+
+    <script>
+        // Music Play
+        function playMusic() {
+            document.getElementById('bdaySong').play().catch(e => console.log("Music needs interaction"));
+        }
+
+        // Page Navigation
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        // Confetti Effect
+        function startConfetti() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+
+        // Blow Candle
+        document.getElementById('candle').onclick = function() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('cakeMsg').innerHTML = "তোমার ভাইয়ার মন থেকে জানাই! শুভ জন্মদিন শেফা! আমার কিউট বনু 🎉";
+            document.getElementById('finishBtn').style.display = 'inline-block';
+            startConfetti();
+        };
+
+        // Heart Background
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random();
+            heart.style.transition = '5s linear';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+            }, 100);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
